@@ -58,7 +58,7 @@ header h1{font-size:clamp(3.4rem,17vw,6.5rem);font-weight:400;line-height:1.15;b
     <p>Every page you've read and every late night counts. When you sit down in that hall, take a deep breath. You are not walking in alone. My prayers, my wishes and my whole heart are with you.</p>
     <p>And whatever the result says, it will never measure how special you are to me. I care about you so much, today, on exam day and long after.</p>
     <p> I know I am a fool most of the time and I say or do things that makes you think I hate you but I really do like you and I do everything in my heart to make you feel happy even tho it turns out I am wrong just know I always have the best in mind for you.</p>
-    <div class="sign hand">Always rooting for you 💜</div>
+    <div class="sign hand">Always rooting for you </div>
   </div>
 </section>
 
@@ -111,7 +111,7 @@ header h1{font-size:clamp(3.4rem,17vw,6.5rem);font-weight:400;line-height:1.15;b
     <label><input type="checkbox">Had something to eat</label>
     <label><input type="checkbox">Said a little prayer </label>
     <label><input type="checkbox">Took three deep breaths</label>
-    <label><input type="checkbox">Remembered that I care about you 💜</label>
+    <label><input type="checkbox">Remembered that I care about you </label>
     <div class="bar"><div id="fill"></div></div>
     <p id="msg">Fuel level: 0%</p>
   </div>
@@ -134,15 +134,15 @@ header h1{font-size:clamp(3.4rem,17vw,6.5rem);font-weight:400;line-height:1.15;b
 <script>
 const $=id=>document.getElementById(id);
 const notes=[
-"You are smarter than the voice that says you're not. 🧠✨",
-"I'm proud of you already, before any result. 🥹",
-"Your effort is quietly building something beautiful. 🌷",
-"If you blank out, breathe. It will come back to you. 🌬️",
-"You make my world brighter than any galaxy. 🌌",
-"Hard questions don't stand a chance against you. 💪",
-"I'm sending you a big, warm, invisible hug. 🤗",
-"Read carefully, trust yourself, and finish strong. 📝",
-"No matter what, I care about you. Always. 💜"];
+"You are smarter than all the other fake Egypt doctors.",
+"if you ever feel lost I am here for you.",
+"Your effort is the very thing that defines your character even tho you procrastinate I still believe in you.",
+"If you blank out, breathe. It will come back to you. ",
+"You make my world brighter than any galaxy. ",
+"Hard questions don't stand a chance against you. ",
+"I'm sending you a big, warm, invisible hug. ",
+"Read carefully, trust yourself, and finish strong. ",
+"And always remember you are the coolest person in whole of nupe tribe"];
 const seen=new Set();
 notes.forEach((t,i)=>{
   const b=document.createElement('button');
@@ -174,7 +174,7 @@ function burst(x,y){
     document.body.appendChild(s);setTimeout(()=>s.remove(),1700);
   }
 }
-const wishes=["Luck delivered! 🍀","May every answer come to you easily. 🌟","May your mind be calm and your pen be fast. ✍️","One big hug, coming right up. 🤗","I believe in you, always. 💜"];
+const wishes=["Luck delivered! 🍀","May every answer come to you easily. ","May your mind be calm and your pen be fast. ","have faith in allah. ","I believe in you, always. "];
 let w=0;
 $('wishBtn').onclick=e=>{
   const r=e.currentTarget.getBoundingClientRect();
