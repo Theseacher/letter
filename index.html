@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>For Khadija, My Brightest Star</title>
+<meta name="claude:search" content="A galaxy-themed encouragement page for Khadija Muhammad before an exam. Tap stars to open sweet notes, send wishes, and tick an exam-day checklist, with twinkling and shooting stars.">
+<style>
+:root{--pink:#ff9ed8;--lilac:#c4a7ff;--blue:#8fd3ff;--gold:#ffe29a;--text:#f6f0ff}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:#07041a;color:var(--text);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;line-height:1.6;overflow-x:hidden}
+.hand{font-family:"Snell Roundhand","Dancing Script","Segoe Script",cursive}
+h2{font-size:1.6rem;text-align:center;margin-bottom:18px;color:var(--gold)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+#sky{position:fixed;inset:0;width:100%;height:100%;z-index:-1}
+.nebula{position:fixed;inset:-20%;z-index:-2;background:radial-gradient(circle at 20% 25%,#5b1d8f99,transparent 40%),radial-gradient(circle at 80% 35%,#c2338066,transparent 38%),radial-gradient(circle at 45% 80%,#1b4fb088,transparent 45%);animation:drift 24s ease-in-out infinite alternate}
+@keyframes drift{to{transform:translate(4%,-3%) scale(1.1)}}
+section{max-width:720px;margin:0 auto;padding:48px 20px}
+header{min-height:100svh;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:30px 20px;position:relative}
+.moon{width:110px;height:110px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#fffbe8,#ffe29a 45%,#d9a7ff);box-shadow:0 0 50px 14px #ffe29a55;animation:float 5s ease-in-out infinite}
+header h1{font-size:clamp(3.4rem,17vw,6.5rem);font-weight:400;line-height:1.15;background:linear-gradient(90deg,var(--pink),var(--gold),var(--blue),var(--pink));background-size:300%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 7s linear infinite;padding:0 8px}
+@keyframes shine{to{background-position:300%}}
+@keyframes float{50%{transform:translateY(-12px)}}
+.btn{border:0;border-radius:40px;padding:14px 26px;font:600 1rem system-ui,sans-serif;color:#1b0b33;background:linear-gradient(90deg,var(--pink),var(--lilac));box-shadow:0 0 24px #ff9ed866;cursor:pointer;text-decoration:none;display:inline-block;margin-top:22px}
+.btn:active{transform:scale(.96)}
+.tag{position:absolute;font-size:.82rem;background:#ffffff14;border:1px solid #ffffff33;padding:6px 12px;border-radius:16px;animation:float 6s ease-in-out infinite}
+</style>
+<div class="nebula"></div>
+<canvas id="sky" aria-hidden="true"></canvas>
+
+<header>
+  <span class="tag" style="top:6%;left:5%;rotate:-6deg">you've got this 💫</span>
+  <span class="tag" style="top:12%;right:4%;rotate:5deg;animation-delay:1s">so proud of you 🌸</span>
+  <span class="tag" style="bottom:9%;left:4%;rotate:4deg;animation-delay:2s">brain + heart = 🔥</span>
+  <span class="tag" style="bottom:4%;right:5%;rotate:-5deg;animation-delay:3s">my favourite star ⭐</span>
+  <div class="moon"></div>
+  <p style="margin-top:24px;letter-spacing:1px">A little universe made just for</p>
+  <h1 class="hand">Khadija</h1>
+  <p style="font-size:1.15rem">Khadija Muhammad, your exam is coming,<br>and the whole galaxy is cheering for you ✨</p>
+  <a class="btn" href="#letter">Enter your galaxy 🚀</a>
+</header>
+
+<style>
+.card{background:#1a0f3acc;border:1px solid #c4a7ff55;border-radius:22px;padding:26px;box-shadow:0 0 40px #7b4dff33}
+.card p{margin-bottom:12px}
+.sign{font-size:1.7rem;color:var(--pink);text-align:right}
+</style>
+<section id="letter">
+  <h2>A note from my heart 💌</h2>
+  <div class="card">
+    <p>Dear Khadija,</p>
+    <p>I know this exam has been on your mind. Maybe you're nervous, maybe you're tired, maybe you're wondering if you've done enough. So I want to remind you of something: you are capable, you are smart, and you don't have to be perfect to shine.</p>
+    <p>Every page you've read and every late night counts. When you sit down in that hall, take a deep breath. You are not walking in alone. My prayers, my wishes and my whole heart are with you.</p>
+    <p>And whatever the result says, it will never measure how special you are to me. I care about you so much, today, on exam day and long after.</p>
+    <div class="sign hand">Always rooting for you 💜</div>
+  </div>
+</section>
+
+<style>
+.stars{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.star{background:#ffffff0f;border:1px solid #ffffff26;border-radius:18px;font-size:2.1rem;padding:18px 0;cursor:pointer;color:inherit;transition:.3s}
+.star:hover,.star.open{background:#c4a7ff33;box-shadow:0 0 22px #c4a7ff88;transform:translateY(-3px)}
+#note{min-height:120px;margin-top:20px;display:flex;align-items:center;justify-content:center;text-align:center;font-size:1.15rem}
+.pop{animation:pop .5s}
+@keyframes pop{from{opacity:0;transform:scale(.8)}}
+</style>
+<section>
+  <h2>Tap a star, find a note 🌟</h2>
+  <div class="stars" id="stars"></div>
+  <div class="card" id="note" aria-live="polite">Nine little notes are hiding up there…</div>
+  <p id="count" style="text-align:center;margin-top:10px;color:var(--blue)">0 of 9 found</p>
+</section>
+
+<style>
+.polaroids{display:flex;flex-wrap:wrap;justify-content:center;gap:18px}
+.sticky{width:150px;min-height:140px;padding:16px;border-radius:6px 6px 24px 6px;color:#2a1445;font-size:1.05rem;display:flex;align-items:center;text-align:center;justify-content:center;box-shadow:0 8px 20px #0008}
+.sticky:nth-child(odd){rotate:-4deg;background:#ffc8e8}
+.sticky:nth-child(even){rotate:4deg;background:#d9ccff}
+.sticky:nth-child(3n){background:#ffeeb8}
+</style>
+<section>
+  <h2>Little reminders 🪐</h2>
+  <div class="polaroids">
+    <div class="sticky">Drink water, pretty genius 💧</div>
+    <div class="sticky">Sleep is part of studying 😴</div>
+    <div class="sticky">One question at a time 🌙</div>
+    <div class="sticky">Don't forget to eat 🍓</div>
+    <div class="sticky">You're braver than your nerves 🦋</div>
+    <div class="sticky">Smile, someone adores you 🥰</div>
+  </div>
+</section>
+
+<style>
+.list label{display:flex;gap:12px;align-items:center;padding:10px 0;border-bottom:1px solid #ffffff1f;cursor:pointer}
+.list input{width:22px;height:22px;accent-color:#ff9ed8;flex:none}
+.bar{height:14px;background:#ffffff1a;border-radius:10px;overflow:hidden;margin-top:18px}
+.bar div{height:100%;width:0;background:linear-gradient(90deg,var(--blue),var(--pink),var(--gold));transition:width .5s}
+#msg{text-align:center;margin-top:10px;color:var(--gold)}
+</style>
+<section>
+  <h2>Exam day launch checklist 🚀</h2>
+  <div class="card list">
+    <label><input type="checkbox">Pens, pencils and ID packed</label>
+    <label><input type="checkbox">Checked the time and venue</label>
+    <label><input type="checkbox">Had something to eat</label>
+    <label><input type="checkbox">Said a little prayer or took a calm moment</label>
+    <label><input type="checkbox">Took three deep breaths</label>
+    <label><input type="checkbox">Remembered that I care about you 💜</label>
+    <div class="bar"><div id="fill"></div></div>
+    <p id="msg">Fuel level: 0%</p>
+  </div>
+</section>
+
+<style>
+.wish{text-align:center;padding-bottom:90px}
+.fx{position:fixed;pointer-events:none;font-size:1.5rem;z-index:9;animation:burst 1.6s ease-out forwards}
+@keyframes burst{to{transform:translate(var(--x),var(--y)) rotate(200deg);opacity:0}}
+#wishText{margin-top:18px;min-height:60px;font-size:1.2rem}
+</style>
+<section class="wish">
+  <h2>Need some luck? 🌠</h2>
+  <p>Press the button whenever you feel nervous.</p>
+  <button class="btn" id="wishBtn">Send me love & luck 💖</button>
+  <p id="wishText" aria-live="polite"></p>
+  <p class="hand" style="font-size:2rem;margin-top:30px;color:var(--pink)">Go shine, Khadija. You are my star. ⭐</p>
+</section>
+
+<script>
+const $=id=>document.getElementById(id);
+const notes=[
+"You are smarter than the voice that says you're not. 🧠✨",
+"I'm proud of you already, before any result. 🥹",
+"Your effort is quietly building something beautiful. 🌷",
+"If you blank out, breathe. It will come back to you. 🌬️",
+"You make my world brighter than any galaxy. 🌌",
+"Hard questions don't stand a chance against you. 💪",
+"I'm sending you a big, warm, invisible hug. 🤗",
+"Read carefully, trust yourself, and finish strong. 📝",
+"No matter what, I care about you. Always. 💜"];
+const seen=new Set();
+notes.forEach((t,i)=>{
+  const b=document.createElement('button');
+  b.className='star';b.textContent=['⭐','🌙','🪐','💫','🌟','☄️','✨','🌠','💜'][i];
+  b.setAttribute('aria-label','Open note '+(i+1));
+  b.onclick=()=>{
+    const n=$('note');n.textContent=t;n.classList.remove('pop');void n.offsetWidth;n.classList.add('pop');
+    b.classList.add('open');seen.add(i);
+    $('count').textContent=seen.size===9?"You found them all! You're amazing 🎉":seen.size+' of 9 found';
+    if(seen.size===9)burst(innerWidth/2,innerHeight/2);
+  };
+  $('stars').appendChild(b);
+});
+
+const boxes=[...document.querySelectorAll('.list input')];
+boxes.forEach(c=>c.onchange=()=>{
+  const p=Math.round(boxes.filter(x=>x.checked).length/boxes.length*100);
+  $('fill').style.width=p+'%';
+  $('msg').textContent=p===100?'Ready for lift-off! Go get it, Khadija 🚀':'Fuel level: '+p+'%';
+});
+
+function burst(x,y){
+  for(let i=0;i<28;i++){
+    const s=document.createElement('span');s.className='fx';
+    s.textContent=['💖','✨','⭐','💜','🌸'][i%5];
+    s.style.left=x+'px';s.style.top=y+'px';
+    s.style.setProperty('--x',(Math.random()-.5)*320+'px');
+    s.style.setProperty('--y',(Math.random()-.6)*420+'px');
+    document.body.appendChild(s);setTimeout(()=>s.remove(),1700);
+  }
+}
+const wishes=["Luck delivered! 🍀","May every answer come to you easily. 🌟","May your mind be calm and your pen be fast. ✍️","One big hug, coming right up. 🤗","I believe in you, always. 💜"];
+let w=0;
+$('wishBtn').onclick=e=>{
+  const r=e.currentTarget.getBoundingClientRect();
+  burst(r.left+r.width/2,r.top);
+  $('wishText').textContent=wishes[w++%wishes.length];
+};
+
+const cv=$('sky'),c=cv.getContext('2d');
+const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+let W,H,stars=[],shoot=[];
+function size(){
+  W=cv.width=innerWidth;H=cv.height=innerHeight;
+  stars=Array.from({length:Math.min(260,W*H/3500)},()=>({x:Math.random()*W,y:Math.random()*H,r:Math.random()*1.6+.2,p:Math.random()*6.3,s:Math.random()*.03+.008}));
+}
+function draw(){
+  c.clearRect(0,0,W,H);
+  for(const s of stars){
+    s.p+=s.s;c.globalAlpha=.35+.65*Math.abs(Math.sin(s.p));
+    c.fillStyle='#fff';c.beginPath();c.arc(s.x,s.y,s.r,0,6.3);c.fill();
+    if(!still){s.y+=s.r*.05;if(s.y>H)s.y=0;}
+  }
+  if(!still&&Math.random()<.01)shoot.push({x:Math.random()*W,y:Math.random()*H*.5,life:1});
+  c.strokeStyle='#cfe6ff';c.lineWidth=2;
+  shoot=shoot.filter(m=>{
+    c.globalAlpha=m.life;c.beginPath();c.moveTo(m.x,m.y);c.lineTo(m.x-70,m.y-35);c.stroke();
+    m.x+=9;m.y+=4.5;return (m.life-=.018)>0;
+  });
+  c.globalAlpha=1;
+  if(!still)requestAnimationFrame(draw);
+}
+addEventListener('resize',()=>{size();if(still)draw();});
+size();draw();
+</script>
+</body>
+</html>
